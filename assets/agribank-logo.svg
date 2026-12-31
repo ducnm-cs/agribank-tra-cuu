@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" fill="none" role="img" aria-label="Agribank Logo">
+  <!-- Institutional Red Emblem -->
+  <rect x="2" y="4" width="40" height="40" rx="8" fill="#AE1C3F"/>
+  <path d="M12 32L22 13L32 32H27.2L22 21.8L16.8 32H12Z" fill="#FFFFFF"/>
+  <path d="M17.5 29.5H26.5L28 32.5H16L17.5 29.5Z" fill="#F2C94C"/>
+  <!-- Stylized geometric accent line -->
+  <rect x="11" y="35.5" width="22" height="2.2" rx="1.1" fill="#F2C94C" opacity="0.9"/>
+  <!-- Wordmark -->
+  <text x="50" y="25" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="19.5" font-weight="700" letter-spacing="0.05em" fill="#AE1C3F">AGRIBANK</text>
+  <text x="50" y="38.5" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="8.4" font-weight="500" letter-spacing="0.02em" fill="#475569">TRA CỨU THÔNG TIN KHÁCH HÀNG</text>
+</svg>

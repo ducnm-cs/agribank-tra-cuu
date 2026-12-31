@@ -1,0 +1,25 @@
+{
+  "dataSource": {
+    "mode": "demo",
+    "gasUrl": "",
+    "sheetUrl": "",
+    "sheetName": "KhachHang"
+  },
+  "branding": {
+    "brandName": "AGRIBANK",
+    "systemTitle": "Cổng Tra Cứu Thông Tin Khách Hàng",
+    "branchName": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+    "lookupTitle": "Tra cứu thông tin khoản vay",
+    "lookupSubtitle": "Nhập Mã khách hàng để xem chi tiết dư nợ, lãi dự kiến và lịch đến hạn thanh toán.",
+    "inputPlaceholder": "Ví dụ: KH001234",
+    "hotline": "1900 55 88 18",
+    "footerNote": "Thông tin tra cứu chỉ mang tính chất tham khảo tại thời điểm cập nhật dữ liệu. Mọi thắc mắc vui lòng liên hệ chi nhánh Agribank gần nhất.",
+    "primaryColor": "#AE1C3F",
+    "logoUrl": "assets/agribank-logo.svg",
+    "bannerEnabled": false,
+    "bannerUrl": "",
+    "bannerTitle": "",
+    "bannerSubtitle": "",
+    "bannerHeight": "standard"
+  }
+}

@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Institutional System Layout — Header, Banner, Main Shell, Footer
+   ========================================================================== */
+
+/* Signature Agribank Top Accent Strip */
+.brand-top-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-primary-active) 0%, var(--color-primary) 75%, var(--color-accent) 100%);
+}
+
+/* Sticky Institutional Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.site-header__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-identity:hover {
+  text-decoration: none;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-height: 44px;
+}
+
+.brand-logo-img {
+  height: 40px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+}
+
+/* Shown alongside custom square/icon logo when user replaces default wordmark */
+.brand-text-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-text-group--hidden {
+  display: none;
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Header Navigation Tabs */
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--color-muted);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.nav-tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.nav-tab:hover {
+  color: var(--color-foreground);
+}
+
+.nav-tab[aria-selected="true"] {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Optional Institutional Banner */
+.site-banner {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-banner--compact {
+  min-height: 120px;
+}
+
+.site-banner--standard {
+  min-height: 180px;
+}
+
+.site-banner--large {
+  min-height: 250px;
+}
+
+.site-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.site-banner__overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(115, 16, 41, 0.88) 0%, rgba(174, 28, 63, 0.65) 55%, rgba(15, 23, 42, 0.35) 100%);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.site-banner--pure-image .site-banner__overlay {
+  background: transparent;
+}
+
+.site-banner__content {
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.site-banner__title {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.site-banner__subtitle {
+  font-size: 0.9375rem;
+  opacity: 0.92;
+  max-width: 620px;
+}
+
+/* Main Content Area */
+.main-container {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-2xl);
+}
+
+/* Lookup Stage — Centered Minimalist Focus */
+.lookup-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.lookup-stage--centered {
+  padding-top: clamp(16px, 5vh, 52px);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-md);
+  margin-top: auto;
+}
+
+.site-footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 0.8125rem;
+  color: var(--color-muted-foreground);
+}
+
+.site-footer__note {
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.site-footer__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  font-weight: 500;
+  color: var(--color-secondary-text);
+}
+
+.footer-hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.footer-hotline svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  .site-header__inner {
+    padding: 8px 12px;
+    gap: 8px;
+    min-height: 58px;
+  }
+
+  .brand-logo-img {
+    height: 28px;
+    width: auto;
+    max-width: 124px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .nav-tab {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 0.78125rem;
+    min-height: 34px;
+  }
+
+  .nav-tab svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .nav-tab span {
+    display: inline;
+  }
+
+  .main-container {
+    padding: var(--space-md) 12px var(--space-xl);
+  }
+
+  .lookup-stage--centered {
+    padding-top: 12px;
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

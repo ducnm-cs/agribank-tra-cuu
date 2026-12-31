@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Agribank Customer Lookup Portal — Design Tokens
+   Generated via UI/UX Pro Max (Minimalism & Swiss Style + Financial Trust)
+   Adapted to Agribank Institutional Burgundy Red Identity (#AE1C3F)
+   ========================================================================== */
+
+:root {
+  /* Brand Palette — Agribank Red */
+  --color-primary: #AE1C3F;
+  --color-primary-hover: #8E1533;
+  --color-primary-active: #731029;
+  --color-primary-soft: #FDF2F4;
+  --color-primary-border: #F5CCD6;
+  --color-on-primary: #FFFFFF;
+
+  /* Secondary Institutional Gold Accent */
+  --color-accent: #A16207;
+  --color-accent-soft: #FEF9C3;
+  --color-on-accent: #FFFFFF;
+
+  /* Neutral Institutional Surfaces */
+  --color-background: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-muted: #EEF2F6;
+
+  /* Neutral Text (WCAG AA/AAA Verified) */
+  --color-foreground: #0F172A;       /* 17.4:1 on white */
+  --color-secondary-text: #334155;   /* 10.3:1 on white */
+  --color-muted-foreground: #475569; /* 7.5:1 on white */
+  --color-subtle-text: #64748B;      /* 4.7:1 on white */
+
+  /* Borders & Dividers */
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic Status Colors */
+  --color-success: #0F766E;
+  --color-success-bg: #F0FDFA;
+  --color-success-border: #99F6E4;
+
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+
+  --color-info: #1D4ED8;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+
+  /* Focus Ring */
+  --color-ring: rgba(174, 28, 63, 0.22);
+
+  /* Typography — Financial Trust Pairing */
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Spacing Scale (Density 5/10 — Standard Swiss Grid) */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Radii — Sharp, institutional precision */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.1), 0 4px 8px -2px rgba(15, 23, 42, 0.05);
+
+  /* Motion Timing (Motion Dial 3/10 — Subtle & Purposeful) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 320ms;
+
+  /* Layout Constraints */
+  --container-max: 1080px;
+  --lookup-max: 640px;
+  --header-height: 68px;
+}

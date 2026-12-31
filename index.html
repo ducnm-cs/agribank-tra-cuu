@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cổng tra cứu thông tin dư nợ, lãi dự kiến và lịch đến hạn dành cho khách hàng Agribank.">
+  <meta name="theme-color" content="#AE1C3F">
+  <title>Cổng Tra Cứu Thông Tin Khách Hàng — AGRIBANK</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23AE1C3F'/%3E%3Cpath d='M10 30L20 11L30 30H25.2L20 19.8L14.8 30H10Z' fill='%23FFFFFF'/%3E%3Crect x='9' y='33' width='22' height='2.5' rx='1.2' fill='%23F2C94C'/%3E%3C/svg%3E">
+
+  <!-- Financial Trust Typography (UI/UX Pro Max) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Bỏ qua tới nội dung chính</a>
+
+  <!-- Agribank Institutional Top Accent Strip -->
+  <div class="brand-top-bar" aria-hidden="true"></div>
+
+  <!-- Institutional Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#tra-cuu" class="brand-identity" id="brandHomeLink" aria-label="Trang chủ Cổng tra cứu khách hàng Agribank">
+        <span class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="assets/agribank-logo.svg"
+            alt="Agribank — Cổng Tra Cứu Thông Tin Khách Hàng"
+          >
+        </span>
+        <span id="brandTextGroup" class="brand-text-group brand-text-group--hidden">
+          <span id="brandTitle" class="brand-title">Cổng Tra Cứu Thông Tin Khách Hàng</span>
+          <span id="brandSubtitle" class="brand-subtitle">Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam</span>
+        </span>
+      </a>
+
+      <!-- Minimal 2-Tab Navigation -->
+      <nav class="site-header__nav no-print" role="tablist" aria-label="Điều hướng hệ thống">
+        <button
+          type="button"
+          id="tabLookup"
+          class="nav-tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelLookup"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span>Tra cứu</span>
+        </button>
+
+        <button
+          type="button"
+          id="tabAdmin"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelAdmin"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Quản trị viên</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Optional Customizable Banner (toggled & edited in Admin Tab) -->
+  <section id="siteBanner" class="site-banner site-banner--standard" hidden aria-label="Banner thông báo">
+    <img id="siteBannerImg" class="site-banner__img" src="" alt="" hidden>
+    <div class="site-banner__overlay">
+      <div class="site-banner__content">
+        <h2 id="siteBannerTitle" class="site-banner__title"></h2>
+        <p id="siteBannerSubtitle" class="site-banner__subtitle"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="mainContent" class="main-container">
+
+    <!-- ==================== TAB 1: CUSTOMER LOOKUP ==================== -->
+    <section
+      id="panelLookup"
+      class="lookup-stage lookup-stage--centered"
+      role="tabpanel"
+      aria-labelledby="tabLookup"
+    >
+      <div class="lookup-card no-print">
+        <div class="lookup-card__header">
+          <div class="lookup-card__eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            </svg>
+            <span>Hệ thống tra cứu chính thức</span>
+          </div>
+          <h1 id="lookupTitle" class="lookup-card__title">Tra cứu thông tin khoản vay</h1>
+          <p id="lookupSubtitle" class="lookup-card__subtitle">
+            Nhập Mã khách hàng để xem chi tiết dư nợ, lãi dự kiến và lịch đến hạn thanh toán.
+          </p>
+        </div>
+
+        <form id="lookupForm" class="lookup-form" novalidate>
+          <label for="customerCodeInput" class="form-label">
+            Mã khách hàng <span class="form-label__req" aria-hidden="true">*</span>
+          </label>
+          <div class="lookup-input-row">
+            <div class="lookup-input-wrap">
+              <svg class="lookup-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="9" cy="10" r="2"/>
+                <path d="M15 8h2"/>
+                <path d="M15 12h2"/>
+                <path d="M7 16h10"/>
+              </svg>
+              <input
+                type="text"
+                id="customerCodeInput"
+                name="customerCode"
+                class="lookup-input mono"
+                placeholder="Ví dụ: KH001234"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="lookupError lookupHelper"
+                aria-invalid="false"
+              >
+              <button
+                type="button"
+                id="clearLookupBtn"
+                class="lookup-clear-btn"
+                aria-label="Xóa mã khách hàng"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"/>
+                  <path d="m6 6 12 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <button type="submit" id="lookupSubmitBtn" class="btn btn--primary lookup-submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <span>Tra cứu</span>
+            </button>
+          </div>
+
+          <p id="lookupError" class="form-error" role="alert" hidden></p>
+          <p id="lookupHelper" class="form-hint">
+            Không phân biệt chữ hoa/thường và khoảng trắng thừa.
+          </p>
+        </form>
+
+        <!-- Discreet sample chips shown ONLY in Demo Mode -->
+        <div id="demoQuickBar" class="demo-bar" hidden>
+          <span>Mã thử nghiệm (Demo):</span>
+          <button type="button" class="demo-chip" data-demo-code="KH001234">KH001234 (2 khoản vay)</button>
+          <button type="button" class="demo-chip" data-demo-code="KH005678">KH005678 (Sắp đến hạn)</button>
+          <button type="button" class="demo-chip" data-demo-code="KH009012">KH009012 (Quá hạn)</button>
+          <button type="button" class="demo-chip" data-demo-code="KH003456">KH003456</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Lookup Result Region -->
+      <div id="lookupResultRegion" class="result-section" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- ==================== TAB 2: ADMIN PORTAL ==================== -->
+    <section
+      id="panelAdmin"
+      class="admin-panel"
+      role="tabpanel"
+      aria-labelledby="tabAdmin"
+      hidden
+    >
+      <!-- Admin Login Gate -->
+      <div id="adminAuthView" class="admin-auth-card">
+        <div class="admin-auth-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h2 class="admin-auth-card__title">Đăng nhập Quản trị viên</h2>
+        <p class="admin-auth-card__desc">
+          Nhập mật khẩu quản trị để quản lý dữ liệu khách hàng, tùy chỉnh logo/banner và kết nối Google Sheets.
+        </p>
+
+        <form id="adminLoginForm" class="lookup-form" novalidate>
+          <div class="form-group">
+            <label for="adminPinInput" class="form-label">Mật khẩu quản trị</label>
+            <input
+              type="password"
+              id="adminPinInput"
+              class="form-input"
+              placeholder="Nhập mật khẩu quản trị..."
+              autocomplete="current-password"
+              aria-describedby="adminLoginError adminDemoPinHint"
+            >
+          </div>
+          <p id="adminLoginError" class="form-error" role="alert" hidden></p>
+          <p id="adminDemoPinHint" class="form-hint" hidden>
+            Mật khẩu mặc định chế độ xem trước: <span class="code-inline">agribank2026</span>
+          </p>
+          <button type="submit" id="adminLoginBtn" class="btn btn--primary" style="margin-top: 6px;">
+            <span>Mở bảng quản trị</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Workspace -->
+      <div id="adminWorkspace" hidden>
+        <div class="admin-topbar">
+          <div>
+            <h2 class="admin-topbar__title">Bảng điều khiển Quản trị viên</h2>
+            <p class="form-hint" id="adminModeIndicator">Nguồn dữ liệu: Dữ liệu mẫu (Demo)</p>
+          </div>
+          <div class="admin-topbar__meta">
+            <button type="button" id="adminExportConfigTopBtn" class="btn btn--secondary btn--sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Tải site-config.json</span>
+            </button>
+            <button type="button" id="adminLogoutBtn" class="btn btn--ghost btn--sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Đăng xuất</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="admin-subtabs" role="tablist" aria-label="Danh mục quản trị">
+          <button type="button" class="admin-subtab" id="subtabData" role="tab" aria-selected="true" aria-controls="subpanelData">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Dữ liệu khách hàng</span>
+          </button>
+
+          <button type="button" class="admin-subtab" id="subtabBranding" role="tab" aria-selected="false" aria-controls="subpanelBranding">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="9" cy="9" r="2"/>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+            <span>Giao diện &amp; Logo / Banner</span>
+          </button>
+
+          <button type="button" class="admin-subtab" id="subtabConnection" role="tab" aria-selected="false" aria-controls="subpanelConnection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="16" y2="17"/>
+            </svg>
+            <span>Kết nối Google Sheets</span>
+          </button>
+        </div>
+
+        <!-- SUB-PANEL 1: CUSTOMER DATA MANAGEMENT -->
+        <div id="subpanelData" role="tabpanel" aria-labelledby="subtabData">
+          <div id="adminSheetReadonlyBanner" class="status-banner status-banner--warning" style="max-width: 100%; margin: 0 0 16px;" hidden>
+            <svg class="status-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div>
+              <div class="status-banner__title">Chế độ Google Sheets công khai (Chỉ đọc)</div>
+              <p class="status-banner__desc">
+                Bạn có thể xem, tìm kiếm và xuất CSV tại đây. Để thêm/sửa/xóa bản ghi trực tiếp từ trang quản trị, hãy cập nhật trên tệp Google Sheets hoặc chuyển sang chế độ <strong>Google Apps Script</strong> ở tab Kết nối.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-toolbar">
+              <div class="admin-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input
+                  type="search"
+                  id="adminSearchInput"
+                  class="form-input"
+                  placeholder="Tìm theo Mã KH, Họ tên, Số TK, Mã giải ngân..."
+                  aria-label="Tìm kiếm bản ghi khách hàng"
+                >
+              </div>
+
+              <div class="admin-toolbar__actions">
+                <button type="button" id="adminAddRecordBtn" class="btn btn--primary btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  <span>Thêm bản ghi</span>
+                </button>
+                <button type="button" id="adminRefreshBtn" class="btn btn--secondary btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+                    <polyline points="21 3 21 8 16 8"/>
+                  </svg>
+                  <span>Tải lại</span>
+                </button>
+                <button type="button" id="adminExportCsvBtn" class="btn btn--secondary btn--sm">
+                  <span>Xuất CSV</span>
+                </button>
+                <button type="button" id="adminResetDemoBtn" class="btn btn--ghost btn--sm" hidden>
+                  <span>Khôi phục mẫu</span>
+                </button>
+              </div>
+            </div>
+
+            <p id="adminTableSummary" class="form-hint" style="margin-bottom: 12px;">Đang tải dữ liệu...</p>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã KH</th>
+                    <th>Họ tên</th>
+                    <th>Số tài khoản</th>
+                    <th>Mã giải ngân</th>
+                    <th class="col-num">Dư nợ</th>
+                    <th class="col-num">Lãi dự kiến</th>
+                    <th>Hạn gốc / Hạn lãi</th>
+                    <th>Trạng thái</th>
+                    <th class="col-actions">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRecordsTbody">
+                  <tr>
+                    <td colspan="9" style="text-align: center; padding: 28px; color: var(--color-muted-foreground);">
+                      Đang tải danh sách khách hàng...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: BRANDING, LOGO & BANNER -->
+        <div id="subpanelBranding" role="tabpanel" aria-labelledby="subtabBranding" hidden>
+          <form id="brandingForm" novalidate>
+            <!-- Logo & Banner Row -->
+            <div class="admin-grid-2">
+              <div class="admin-card">
+                <h3 class="admin-card__title">Logo hệ thống</h3>
+                <p class="admin-card__desc">Tải lên logo PNG/SVG/JPG của chi nhánh hoặc dán đường dẫn ảnh.</p>
+
+                <div class="media-preview-box">
+                  <img id="previewLogoImg" src="assets/agribank-logo.svg" alt="Xem trước logo">
+                </div>
+
+                <div class="media-upload-row" style="margin-bottom: 12px;">
+                  <label class="btn btn--secondary btn--sm" for="logoFileInput">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Tải ảnh logo</span>
+                  </label>
+                  <input type="file" id="logoFileInput" class="file-input-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                  <button type="button" id="resetLogoBtn" class="btn btn--ghost btn--sm">Khôi phục mặc định</button>
+                </div>
+
+                <div class="form-group">
+                  <label for="cfgLogoUrl" class="form-label">Đường dẫn ảnh Logo (URL hoặc Data URL)</label>
+                  <input type="text" id="cfgLogoUrl" class="form-input" placeholder="assets/agribank-logo.svg hoặc https://...">
+                </div>
+              </div>
+
+              <div class="admin-card">
+                <h3 class="admin-card__title">Banner đầu trang</h3>
+                <p class="admin-card__desc">Tùy chọn bật/tắt banner hình ảnh hoặc tiêu đề thông báo phía trên khung tra cứu.</p>
+
+                <div class="toggle-row" style="margin-bottom: 12px;">
+                  <div>
+                    <div class="form-label">Hiển thị Banner trên trang tra cứu</div>
+                    <div class="form-hint">Tắt để giữ màn hình chính tối giản tuyệt đối</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="cfgBannerEnabled">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="media-preview-box media-preview-box--banner" id="previewBannerBox">
+                  <img id="previewBannerImg" src="" alt="Xem trước banner" hidden>
+                  <span id="previewBannerPlaceholder" class="form-hint">Chưa có ảnh banner (có thể dùng nền đỏ thương hiệu + tiêu đề)</span>
+                </div>
+
+                <div class="media-upload-row" style="margin-bottom: 12px;">
+                  <label class="btn btn--secondary btn--sm" for="bannerFileInput">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Tải ảnh banner</span>
+                  </label>
+                  <input type="file" id="bannerFileInput" class="file-input-hidden" accept="image/png,image/jpeg,image/webp">
+                  <button type="button" id="clearBannerBtn" class="btn btn--ghost btn--sm">Xóa ảnh banner</button>
+                </div>
+
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label for="cfgBannerUrl" class="form-label">Đường dẫn ảnh Banner</label>
+                    <input type="text" id="cfgBannerUrl" class="form-input" placeholder="https://...">
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgBannerHeight" class="form-label">Chiều cao Banner</label>
+                    <select id="cfgBannerHeight" class="form-select">
+                      <option value="compact">Gọn (120px)</option>
+                      <option value="standard">Tiêu chuẩn (180px)</option>
+                      <option value="large">Lớn (250px)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="admin-grid-2" style="margin-top: 10px;">
+                  <div class="form-group">
+                    <label for="cfgBannerTitle" class="form-label">Tiêu đề trên Banner (tùy chọn)</label>
+                    <input type="text" id="cfgBannerTitle" class="form-input" placeholder="VD: Agribank Chi nhánh Hà Nội">
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgBannerSubtitle" class="form-label">Mô tả trên Banner (tùy chọn)</label>
+                    <input type="text" id="cfgBannerSubtitle" class="form-input" placeholder="VD: Mang phồn thịnh đến khách hàng">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Institutional Texts & Red Theme Preset -->
+            <div class="admin-card">
+              <h3 class="admin-card__title">Thông tin hiển thị &amp; Tông màu Agribank</h3>
+              <p class="admin-card__desc">Chỉnh sửa tiêu đề hệ thống, tên chi nhánh, đường dây nóng và tông đỏ chủ đạo.</p>
+
+              <div class="form-group" style="margin-bottom: 16px;">
+                <span class="form-label">Tông màu đỏ chủ đạo</span>
+                <div class="color-swatch-row" id="colorSwatchRow"></div>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="form-group">
+                  <label for="cfgSystemTitle" class="form-label">Tên cổng hệ thống</label>
+                  <input type="text" id="cfgSystemTitle" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="cfgBranchName" class="form-label">Tên đơn vị / Chi nhánh</label>
+                  <input type="text" id="cfgBranchName" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="cfgLookupTitle" class="form-label">Tiêu đề khung tra cứu</label>
+                  <input type="text" id="cfgLookupTitle" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="cfgHotline" class="form-label">Tổng đài / Hotline hỗ trợ</label>
+                  <input type="text" id="cfgHotline" class="form-input" placeholder="1900 55 88 18">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label for="cfgLookupSubtitle" class="form-label">Mô tả hướng dẫn khung tra cứu</label>
+                <input type="text" id="cfgLookupSubtitle" class="form-input">
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label for="cfgFooterNote" class="form-label">Ghi chú chân trang</label>
+                <textarea id="cfgFooterNote" class="form-textarea"></textarea>
+              </div>
+
+              <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <button type="submit" id="saveBrandingBtn" class="btn btn--primary">
+                  <span>Lưu giao diện</span>
+                </button>
+                <button type="button" id="downloadSiteConfigBtn" class="btn btn--secondary">
+                  <span>Tải file site-config.json (GitHub Pages)</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUB-PANEL 3: GOOGLE SHEETS CONNECTION & SETUP GUIDE -->
+        <div id="subpanelConnection" role="tabpanel" aria-labelledby="subtabConnection" hidden>
+          <div class="admin-card">
+            <h3 class="admin-card__title">Nguồn dữ liệu Google Sheets</h3>
+            <p class="admin-card__desc">Chọn phương thức kết nối phù hợp với nhu cầu bảo mật và cập nhật dữ liệu của bạn.</p>
+
+            <div class="mode-options" role="radiogroup" aria-label="Chọn chế độ nguồn dữ liệu">
+              <div class="mode-option" data-mode="gas" tabindex="0" role="radio" aria-checked="false">
+                <div class="mode-option__title">
+                  <span>Google Apps Script</span>
+                  <span class="recommended-tag">Khuyến nghị</span>
+                </div>
+                <p class="mode-option__desc">Bảo mật cao (khách chỉ nhận đúng mã tra cứu). Admin sửa dữ liệu &amp; đồng bộ logo/banner cho mọi thiết bị.</p>
+              </div>
+
+              <div class="mode-option" data-mode="sheet" tabindex="0" role="radio" aria-checked="false">
+                <div class="mode-option__title">
+                  <span>Link Google Sheets công khai</span>
+                </div>
+                <p class="mode-option__desc">Dán trực tiếp link Google Sheets ở chế độ xem công khai. Cài đặt trong 10 giây (chỉ đọc).</p>
+              </div>
+
+              <div class="mode-option" data-mode="demo" tabindex="0" role="radio" aria-checked="false">
+                <div class="mode-option__title">
+                  <span>Dữ liệu mẫu (Demo)</span>
+                </div>
+                <p class="mode-option__desc">Dữ liệu thử nghiệm lưu trên trình duyệt để xem trước toàn bộ tính năng tra cứu &amp; quản trị.</p>
+              </div>
+            </div>
+
+            <form id="connectionForm" novalidate>
+              <div id="gasConfigFields" class="form-group" style="margin-bottom: 16px;" hidden>
+                <label for="cfgGasUrl" class="form-label">URL ứng dụng web Google Apps Script</label>
+                <input
+                  type="url"
+                  id="cfgGasUrl"
+                  class="form-input mono"
+                  placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                >
+                <p class="form-hint">
+                  Dán URL nhận được sau khi triển khai file <span class="code-inline">gas/Code.gs</span> dưới dạng Ứng dụng web (Web App).
+                </p>
+              </div>
+
+              <div id="sheetConfigFields" class="admin-grid-2" style="margin-bottom: 16px;" hidden>
+                <div class="form-group">
+                  <label for="cfgSheetUrl" class="form-label">Link Google Sheets công khai</label>
+                  <input
+                    type="url"
+                    id="cfgSheetUrl"
+                    class="form-input"
+                    placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cfgSheetName" class="form-label">Tên trang tính / Sheet (tùy chọn)</label>
+                  <input
+                    type="text"
+                    id="cfgSheetName"
+                    class="form-input"
+                    placeholder="Để trống sẽ lấy theo gid trong link"
+                  >
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <button type="button" id="testConnectionBtn" class="btn btn--secondary">
+                  <span>Kiểm tra kết nối</span>
+                </button>
+                <button type="submit" id="saveConnectionBtn" class="btn btn--primary">
+                  <span>Lưu cấu hình kết nối</span>
+                </button>
+              </div>
+
+              <p id="connectionStatusMsg" class="form-hint" style="margin-top: 12px;" role="status"></p>
+            </form>
+          </div>
+
+          <!-- Local PIN Setting (Demo/Sheet Mode) -->
+          <div class="admin-card" id="localPinCard">
+            <h3 class="admin-card__title">Đổi mật khẩu quản trị cục bộ</h3>
+            <p class="admin-card__desc">
+              Áp dụng khi chạy ở chế độ Demo hoặc Link Google Sheets công khai. Khi dùng Google Apps Script, mật khẩu quản trị được quản lý trực tiếp trong mã <span class="code-inline">gas/Code.gs</span> (<span class="code-inline">ADMIN_PIN</span>).
+            </p>
+            <form id="changePinForm" class="admin-grid-2" style="align-items: end;" novalidate>
+              <div class="form-group">
+                <label for="newLocalPinInput" class="form-label">Mật khẩu quản trị mới (tối thiểu 4 ký tự)</label>
+                <input type="password" id="newLocalPinInput" class="form-input" placeholder="Nhập mật khẩu mới...">
+              </div>
+              <div>
+                <button type="submit" class="btn btn--secondary">Cập nhật mật khẩu</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Built-in 4-Step Setup Guide -->
+          <div class="admin-card">
+            <h3 class="admin-card__title">Hướng dẫn kết nối Google Sheets trong 2 phút</h3>
+            <p class="admin-card__desc">Đảm bảo hàng đầu tiên (Row 1) của Google Sheet chứa 11 cột thông tin khách hàng.</p>
+            <div class="guide-steps">
+              <div class="guide-step">
+                <span class="guide-step__num">1</span>
+                <div>
+                  <strong>Chuẩn bị Google Sheets:</strong> Tạo 11 cột tiêu đề: <span class="code-inline">Mã khách hàng</span>, <span class="code-inline">Họ tên</span>, <span class="code-inline">Số tài khoản</span>, <span class="code-inline">Mã giải ngân</span>, <span class="code-inline">Dư nợ</span>, <span class="code-inline">Lãi dự kiến</span>, <span class="code-inline">Ngày giải ngân</span>, <span class="code-inline">Ngày lãi cuối</span>, <span class="code-inline">Ngày đến hạn gốc</span>, <span class="code-inline">Ngày đến hạn lãi</span>, <span class="code-inline">Địa chỉ</span>.
+                </div>
+              </div>
+              <div class="guide-step">
+                <span class="guide-step__num">2</span>
+                <div>
+                  <strong>Cài Google Apps Script (Khuyến nghị):</strong> Trong Google Sheets, chọn <em>Tiện ích mở rộng → Apps Script</em>, dán toàn bộ nội dung file <span class="code-inline">gas/Code.gs</span> vào, đổi mật khẩu <span class="code-inline">ADMIN_PIN</span> rồi chọn <em>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</em> (Quyền truy cập: <strong>Bất kỳ ai</strong>).
+                </div>
+              </div>
+              <div class="guide-step">
+                <span class="guide-step__num">3</span>
+                <div>
+                  <strong>Kết nối website:</strong> Sao chép URL ứng dụng web vừa tạo dán vào ô phía trên, nhấn <em>Kiểm tra kết nối</em> và <em>Lưu cấu hình kết nối</em>.
+                </div>
+              </div>
+              <div class="guide-step">
+                <span class="guide-step__num">4</span>
+                <div>
+                  <strong>Đồng bộ lên GitHub Pages:</strong> Nhấn nút <strong>Tải site-config.json</strong> ở góc trên và ghi đè file <span class="code-inline">site-config.json</span> trên kho GitHub của bạn để mọi khách hàng tự động kết nối ngay khi mở web.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p id="footerNote" class="site-footer__note">
+        Thông tin tra cứu chỉ mang tính chất tham khảo tại thời điểm cập nhật dữ liệu. Mọi thắc mắc vui lòng liên hệ chi nhánh Agribank gần nhất.
+      </p>
+      <div class="site-footer__meta">
+        <span id="footerBranch">Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam</span>
+        <a id="footerHotlineLink" class="footer-hotline" href="tel:1900558818">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="footerHotlineText">1900 55 88 18</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add / Edit Customer Record -->
+  <div id="recordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-dialog__header">
+        <h3 id="recordModalTitle" class="modal-dialog__title">Thêm thông tin khách hàng</h3>
+        <button type="button" id="closeRecordModalBtn" class="btn btn--ghost btn--icon" aria-label="Đóng cửa sổ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="recordForm" novalidate>
+        <div class="modal-dialog__body">
+          <input type="hidden" id="recId">
+          <input type="hidden" id="recRowNumber">
+
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label for="recMaKhachHang" class="form-label">Mã khách hàng <span class="form-label__req">*</span></label>
+              <input type="text" id="recMaKhachHang" class="form-input mono" required placeholder="VD: KH001234">
+            </div>
+            <div class="form-group">
+              <label for="recHoTen" class="form-label">Họ tên <span class="form-label__req">*</span></label>
+              <input type="text" id="recHoTen" class="form-input" required placeholder="VD: Nguyễn Văn A">
+            </div>
+            <div class="form-group">
+              <label for="recSoTaiKhoan" class="form-label">Số tài khoản</label>
+              <input type="text" id="recSoTaiKhoan" class="form-input mono" placeholder="VD: 1400205123456">
+            </div>
+            <div class="form-group">
+              <label for="recMaGiaiNgan" class="form-label">Mã giải ngân <span class="form-label__req">*</span></label>
+              <input type="text" id="recMaGiaiNgan" class="form-input mono" required placeholder="VD: GN2026-00108">
+            </div>
+            <div class="form-group">
+              <label for="recDuNo" class="form-label">Dư nợ (VNĐ)</label>
+              <input type="text" id="recDuNo" class="form-input tabular-nums" inputmode="numeric" placeholder="VD: 350000000">
+            </div>
+            <div class="form-group">
+              <label for="recLaiDuKien" class="form-label">Lãi dự kiến (VNĐ)</label>
+              <input type="text" id="recLaiDuKien" class="form-input tabular-nums" inputmode="numeric" placeholder="VD: 2625000">
+            </div>
+            <div class="form-group">
+              <label for="recNgayGiaiNgan" class="form-label">Ngày giải ngân</label>
+              <input type="date" id="recNgayGiaiNgan" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="recNgayLaiCuoi" class="form-label">Ngày lãi cuối</label>
+              <input type="date" id="recNgayLaiCuoi" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="recNgayDenHanGoc" class="form-label">Ngày đến hạn gốc</label>
+              <input type="date" id="recNgayDenHanGoc" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="recNgayDenHanLai" class="form-label">Ngày đến hạn lãi</label>
+              <input type="date" id="recNgayDenHanLai" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 14px;">
+            <label for="recDiaChi" class="form-label">Địa chỉ</label>
+            <input type="text" id="recDiaChi" class="form-input" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố">
+          </div>
+
+          <p id="recordFormError" class="form-error" role="alert" style="margin-top: 12px;" hidden></p>
+        </div>
+
+        <div class="modal-dialog__footer">
+          <button type="button" id="cancelRecordModalBtn" class="btn btn--secondary">Hủy</button>
+          <button type="submit" id="saveRecordBtn" class="btn btn--primary">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
